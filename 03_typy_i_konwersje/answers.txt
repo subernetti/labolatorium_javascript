@@ -1,0 +1,15 @@
+1. Przewidź wyniki. Dlaczego + i - zachowują się inaczej?
+
+    "52", 3, true, false, true, true, object, 100, 0, 20015 string
+    Jesli jeden z argumentow + jest napisem, operator laczy napisy, wiec 5 + "2" daje "52". 
+    Operator - dziala tylko na liczbach i zamienia "2" na 2, wiec wynik to 3.
+
+2. Czym różnią się == i ===? Dlaczego napis "false" nie oznacza logicznego fałszu?
+
+    '==' porownuje tylko wartosci, natomiast '===' porownuje wartosc i typ. 
+    "false" nie oznacza logicznego falszu, poniewaz kazdy niepusty napis jest interpretowany jako wartosc
+    prawdziwa.
+
+3. Porównaj || i ?? dla 0, pustego napisu, null i undefined. Kiedy warto użyć ?? jako wartości
+domyślnej?
+

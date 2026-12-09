@@ -1,0 +1,24 @@
+1. Przewidź kolejność wartości x. Dlaczego readX nie używa x z inner?
+
+    Przewidywane wartosci x to: 10, 30, 20, 10. 
+    Funckja 'readX' nie uzywa 'x' z 'inner', poniewaz odwoluje sie do zmiennej zalezenie od miejsca swojej 
+    deklaracji, a nie wywolania.
+
+2. Usuń let x = 30, uruchom ponownie. Następnie przenieś definicję readX do outer i powtórz
+próbę.
+
+    Po usunieciu let x = 30 funkcja inner znajduje x pietro wyzej, w outer, i wypisuje inner 20. readX dalej wypisuje read 10.
+    Po przeniesieniu definicji readX do outer wynik to read 20, bo teraz najblizsze x w jej zakresie leksykalnym nalezy do outer.
+
+3. Na podstawie console.trace zapisz stos w momencie wykonania inner, od najnowszego
+wywołania do najstarszego.
+
+    1. inner
+    2. outer
+    3. kod glowny modulu (Object.<anonymous> w 02.cjs)
+    4. wewnetrzne funkcje Node.js (Module._compile itd.)
+
+4. Dodaj komunikaty przed i po inner(). Wyjaśnij, dlaczego drugi pojawia się dopiero po
+zakończeniu inner.
+
+    Kod wykonuje sie synchronicznie. Wywolanie inner() dodaje nowy kontekst na szczyt stosu, a outer czeka, az inner się zakonczy i zostanie zdjeta ze stosu. Dopiero wtedy outer przechodzi do nastepnej linii, wiec komunikat „po” pojawia się na koncu.

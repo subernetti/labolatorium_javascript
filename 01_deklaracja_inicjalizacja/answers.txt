@@ -1,0 +1,17 @@
+1. Wyjaśnij różnicę między odczytem a i b. Kiedy c otrzymuje wartość?
+
+    Zmienna 'a' jest typu 'var' i zostaje podnoszona (hoistowana) otrzymujac odrazu wartosc 'undefined'. 
+    Zmienna 'b' jest typu 'let' i istnieje od poczatku, ale przed linia 'let b = 20;' jest ona w TDZ, przez co proba
+    wyswietlenia tej zmiennej konczy sie ReferenceError. Zmienna 'c' otrzymuje wartosc 'undefined' dopiero po 
+    odczytaniu lini 'let c;'.
+
+2. Zamień var a na let a. Następnie w 01b zamień var na let i const. Wyjaśnij różnicę pomiędzy
+TypeError i ReferenceError.
+
+    TypeError: nazwa istnieje, ale ma zly typ (np. undefined to nie funkcja)
+    ReferenceError: nazwy nie da sie jeszcze odczytac (TDZ) lub w ogole nie istnieje
+
+    
+3. Sprawdź, czy można ponownie przypisać wartość do let i const. Zapisz własny przykład.
+
+    Do zmiennej let jest mozliwe przypisanie nowej wartosci, natomiast do const nie (konczy sie to bledem TypeError).
