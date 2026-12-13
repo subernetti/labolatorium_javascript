@@ -1,0 +1,16 @@
+1. Uruchom node 07.mjs. Usuń ./ z importu math.mjs, potem spróbuj importować secret.
+Wyjaśnij błędy.
+
+    Przy usunieciu ./ wyskakuje ERR_MODULE_NOT_FOUND, poniewaz Node traktuje to jak nazwe pakietu i szuka w node_modules,
+    a nie obok pliku. 
+    SyntaxError: The requested module './math.mjs' does not provide an export named 'secret' - zmienna scret nie jest 
+    oznaczona jako export (jest prywatna dla modulu), przez co nie mozna jest zimportowac.
+
+
+2. Uruchom node 07-package.mjs. Odszukaj lodash w package.json i package-lock.json. Co
+należy przekazać drugiej osobie, aby mogła odtworzyć instalację?
+
+    lodash w package.json jest w sekcji dependencies jako zalezlosc bezposrednia z zakresem wersji,
+    natomiast w package-lock.json jest dokladna wersja lodasha, adres pobrania i suma kontrolna.
+    Przekazalbym pliki zrodlowe oraz package.json + package-lock.json. Osoba wtedy moze za pomoca npm install
+    uzyskac te sama wersje (node_modules).

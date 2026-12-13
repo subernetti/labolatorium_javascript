@@ -12,9 +12,15 @@ function simulateEvent(callback) {
 }
 app.handleClick();
 console.log(app.clicks);
-try {
+/* try {
     simulateEvent(app.handleClick);
 } catch (error) {
     console.log(error.name);
-}
+}  */
+simulateEvent(app.handleClick.bind(app));
+simulateEvent(() => app.handleClick());
 console.log(app.clicks);
+
+const other = {clicks: 10};
+app.handleClick.call(other);
+console.log(other.clicks, app.clicks);

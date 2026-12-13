@@ -1,0 +1,23 @@
+1. Dlaczego bezpośrednie app.handleClick() działa, a przekazanie metody do simulateEvent
+nie?
+
+    Dla app.handleClick() this to obiekt app. W przypadku simulateEvent() wywolywana jest callback bez obiektu.
+    W trybie strict w takim momencie this jest jako undefined dla funkcji pod callbackiem, wiec operacja this.clicks++
+    wyrzuca TypeError.
+
+2. Zastąp argument przez app.handleClick.bind(app). Co robi bind? Czy wywołuje funkcję od
+razu?
+
+    bind tworzy nowa funkcje z stale przypisanym this. Nie wywoluje jej odrazu a jedynie ja zwraca, wywoluje sie ona
+    dopiero za pomoca simulateEvent (dwa razy, przez co clicks = 3).   
+
+3. Napraw program także za pomocą () => app.handleClick(). Wyjaśnij różnicę między
+przekazaniem funkcji i jej wywołaniem.
+
+    Gdy przekazujemy funkcje, przekazywana jest ona bez this i wywoluje ja dopiero odbiorca. 
+    Gdy wywolujemy funkcje, wywoluje sie ona odrazu a przekazany zostaje jej wynik.
+
+4. Sprawdź app.handleClick.call({clicks: 10}). Czy licznik app uległ zmianie?
+
+    call wywoluje funkcje z podanym this. Zmienil sie obiekt other, natomiast app nie zmienilo sie
+    na wskutek operacji.
