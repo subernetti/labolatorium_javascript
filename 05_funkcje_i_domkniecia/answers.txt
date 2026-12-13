@@ -1,0 +1,16 @@
+1. Które liczniki współdzielą stan? Dlaczego count nadal istnieje po powrocie z createCounter?
+
+    Liczniki pod zmiennymi 'a' oraz 'c' wspoldziela stan. Count nadal istniej po powrocie z createCounter,
+    poniewaz zwracana funkcja jest domknieciem: trzyma odniesienie do zakresu, w ktorym powastala. Dopoki jest ona 
+    osiagalna, zmiennie z jej zakresu nie sa usuwane.
+
+2. Zamień var na let w 05b. Wyjaśnij zmianę wyniku.
+    
+    var jest jest jedna zmienna na cala funkcje lub plik, wszystkie trzy funkcje widza to samo 'i' majace
+    po zakonczeniu petli wartosc 3.
+    let tworzy nowe wiazanie przy kazdej iteracji petli, wiec kazda funckja zapamietuje wlasna wartosc 'i'.
+
+3. Zmodyfikuj createCounter tak, aby przyjmowała wartość początkową. Utwórz dwa niezależne
+liczniki i przetestuj je.
+    [Odpowiedz w pliku 05a.cjs]
+

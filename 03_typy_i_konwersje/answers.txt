@@ -13,3 +13,11 @@
 3. Porównaj || i ?? dla 0, pustego napisu, null i undefined. Kiedy warto użyć ?? jako wartości
 domyślnej?
 
+    || podstawia wartosc domyslna przy kazdej wartosci falsy, natomiast ?? tylko dla null oraz undefined.
+    Operator ?? warto uzyc, gdy 0 lub "" sa poprawnymi wartosciami jak np. ilosc 0 lub rabat 0.
+
+4. Popraw obliczanie total tak, aby otrzymać liczbę 215. Zmień cenę na "abc" i sprawdź wynik.
+Użyj Number.isFinite do wykrycia nieprawidłowej wartości.
+
+    Aby poprawic obliczenia, kazda wartosc formularza wyciagano poprzez Number(). Po zmianie ceny na "abc" 
+    Number() zwraca NaN, a kolejne opracje z NaN konczyc sie beda NaN. 

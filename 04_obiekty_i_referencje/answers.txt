@@ -1,0 +1,19 @@
+1. Które operacje modyfikują original?
+    a.name = 'Jan' oraz b.settings.theme = 'dark'
+
+2. Sprawdź, czy const pozwala zmienić original.name. Następnie spróbuj przypisać original =
+{}.
+
+    const pozwala zmienic original.name, bo to pole obiektu a nie jego referencja. W przypadku 
+    original = {} nie zadziala, bo original jest const i nie pozwala na przypisanie nowej referencji do obiektu.
+
+3. Dodaj Object.freeze(original) przed modyfikacjami i "use strict" na początku pliku. Sprawdź
+osobno zmianę name i settings.theme. Co zabezpiecza freeze?
+
+    name nie da sie zmienic, natomiast settings.theme tak. Object.freeze() zabezpiecza przed zmianami wlasnych pol obiektu,
+    zagniezdzone pola/obiekty sa modyfikowalne.
+
+4. Napisz changeTheme(user, theme), która zwraca nowy obiekt bez zmiany oryginału. Użyj
+spread na odpowiednich poziomach; sprawdź wynik przez ===.
+    
+    Odpowiedz znajduje sie w pilku '04.cjs'.
