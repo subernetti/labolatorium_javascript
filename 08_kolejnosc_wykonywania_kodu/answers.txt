@@ -1,0 +1,22 @@
+1. Przewidź kolejność liter w 08a. Dlaczego timer z opóźnieniem 0 nie wykonuje się
+natychmiast?
+
+    Najpierw wykonuje sie kod synchroniczny, potem Promise oraz queueMicrotasks (czyli rzeczy z kolejki microtasks), 
+    jako ostatnie uruchomi sie callback z timera. 
+    Timer z opoznieniem 0 nie wykonuje sie natychmiast, poniewaz czeka on na zakonczenie kodu synchronicznego oraz
+    kolejki microtaskow siedzac w kolejce timerow.
+    
+2. Dodaj przed ostatnim console.log pętlę while (performance.now() - start < 1000) {} i
+wcześniej const start = performance.now(). Jak wpływa na czas wykonania callbacków?
+
+    Petla blokuje jedyny watek programu, wiec E pojawia sie z opoznieniem 1s. Timer 0s nie odpali sie 
+    na czas, bo eventloop nie ma jak go obsluzyc.
+    
+3. Dlaczego Finished w 08b pojawia się przed wynikami? Zastąp forEach pętlą for...of z await.
+Porównaj kolejność i czas.
+
+    forEach nie czeka na funckje z asnyc. Kazdy async id przechodzi dalej do await i oddaje sterowanie, przez co 
+    petla dochodzi do Finished.
+    Dla petli for ... of await zatrzymuje main, przez co zadania wykonuja sie jedno po drugim.
+    ForEach: Finished, 1, 2, 3 (wszystkie trzy rownolegle)
+    For ... OF: 1 (po 0,5s), 2 (po 1s), 3 (po 1,5s), Finished
